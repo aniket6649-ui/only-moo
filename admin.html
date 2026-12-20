@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:,">
+  <title>only.moo — Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+
+    <section class="admin-card" id="loginView">
+      <p class="admin-kicker">only.moo / secure access</p>
+      <h1>Admin Login</h1>
+      <p class="admin-intro">Sign in to manage submitted enquiries.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="adminEmail">Email</label>
+        <input type="email" id="adminEmail" name="email" autocomplete="email" required>
+
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" name="password" autocomplete="current-password" required>
+
+        <button type="submit" class="admin-btn">Log in</button>
+        <p class="admin-status" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="admin-dashboard" id="dashboardView" hidden>
+      <header class="admin-header">
+        <div>
+          <p class="admin-kicker">only.moo / secure access</p>
+          <h1>Enquiries</h1>
+        </div>
+        <button type="button" class="admin-btn admin-btn-outline" id="logoutBtn">Log out</button>
+      </header>
+
+      <p class="admin-status" id="dashboardStatus" role="status" aria-live="polite"></p>
+
+      <form class="admin-filters" id="filterForm" novalidate>
+        <label>
+          <span>Search</span>
+          <input type="search" id="filterSearch" placeholder="Name, email or details">
+        </label>
+        <label>
+          <span>Service</span>
+          <select id="filterService">
+            <option value="">All services</option>
+            <option value="web-design">Website Design</option>
+            <option value="web-development">Website Development</option>
+            <option value="social-media-design">Social Media Design</option>
+            <option value="branding-logo">Branding and Logo Design</option>
+            <option value="digital-marketing">Digital Marketing</option>
+            <option value="creative-design">Creative Design</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label>
+          <span>From</span>
+          <input type="date" id="filterFrom">
+        </label>
+        <label>
+          <span>To</span>
+          <input type="date" id="filterTo">
+        </label>
+        <button type="submit" class="admin-btn">Apply</button>
+        <button type="button" class="admin-btn admin-btn-outline" id="clearFiltersBtn">Clear</button>
+      </form>
+
+      <p class="admin-count" id="resultCount"></p>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Submitted</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Service</th>
+              <th>Project Details</th>
+              <th>Sheets</th>
+              <th>Email</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="enquiryRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
